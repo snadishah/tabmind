@@ -1,0 +1,7 @@
+allowBuilds:
+  onnxruntime-node: false
+  protobufjs: false
+  esbuild: true
+  spawn-sync: false
+  dtrace-provider: false
+  sharp: false

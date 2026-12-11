@@ -1,0 +1,10 @@
+{
+  "extends": "./.wxt/tsconfig.json",
+  "compilerOptions": {
+    "strict": true, "noUncheckedIndexedAccess": true, "exactOptionalPropertyTypes": false, "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true, "noUnusedLocals": true, "noUnusedParameters": true, "jsx": "react-jsx",
+    "types": ["node"], "skipLibCheck": true
+  },
+  "include": ["src", "tests", "bench", ".wxt/wxt.d.ts", "*.ts"],
+  "exclude": [".output", "node_modules"]
+}
