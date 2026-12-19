@@ -1,0 +1,23 @@
+/* The browser caps popups at 600px. Scroll inside, so a fractional height never adds a page scrollbar. */
+html:has(body.popup) { overflow: hidden; }
+body.popup { width: 376px; }
+.pop { max-height: 600px; overflow-y: auto; display: flex; flex-direction: column; min-height: 300px; }
+.pop-head { padding: 14px 14px 10px; display: flex; gap: var(--s2); align-items: center; }
+.pop-search { position: relative; flex: 1; } .pop-search > svg { position: absolute; left: 11px; top: 11px; color: var(--ink-3); pointer-events: none; } .pop-search .field { padding-left: 36px; min-height: 40px; }
+.pop-main { padding: 2px 14px 14px; display: flex; flex-direction: column; gap: 14px; }
+.pop-now { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.pop-now strong { font-size: 19px; font-weight: 640; letter-spacing: -.012em; }
+.pop .primary { min-height: 42px; width: 100%; }
+.pop-last { width: 100%; text-align: left; border: 0; padding: 0; background: none; border-radius: 9px; }
+.pop-last .tab { display: inline-block; max-width: 72%; padding: 4px 13px 3px; border-radius: 7px 7px 0 0; background: var(--tint); font-size: var(--t-xs); font-weight: 560; }
+.pop-last .sheet { display: flex; align-items: center; gap: 10px; padding: 11px 13px; background: var(--sheet); border-top: 2px solid var(--edge); border-radius: 0 7px 7px 7px; box-shadow: var(--lift); transition: background-color var(--fast) ease; }
+.pop-last .sheet { border-radius: 0 9px 0 0; box-shadow: none; border: 4px solid var(--tint); border-bottom: 0; }
+.last-tabs { display: flex; align-items: flex-end; gap: 2px; height: 22px; padding: 0 12px; border-radius: 0 0 9px 9px; background: var(--tint); } .last-tabs .tile { height: 14px; max-width: 14px; border-radius: 3px 3px 0 0; box-shadow: inset 0 0 0 1px var(--edge); background: var(--edge); } .last-tabs .tile.missing { background: transparent; box-shadow: inset 0 0 0 1.5px var(--edge); }
+.hit-folder { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 4px 7px 4px 4px; background: var(--tint); }
+.pop-last strong { display: block; font-weight: 600; }
+@media (hover: hover) { .pop-last:hover .sheet { background: var(--hover); } }
+.pop-foot { display: flex; gap: 4px; padding: 7px 8px; border-top: 1px solid var(--line); margin-top: auto; } .pop-foot .btn { flex: 1; }
+.hits { max-height: 372px; overflow: auto; padding: 0 8px 8px; }
+.hit { display: flex; gap: 10px; width: 100%; padding: 8px; border: 0; border-radius: var(--r-m); background: transparent; text-align: left; align-items: center; }
+.hit .t { display: block; font-weight: 540; } .hit:focus-visible { outline-offset: -2px; }
+@media (hover: hover) { .hit:hover { background: var(--hover); } }
