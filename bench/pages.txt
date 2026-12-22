@@ -1,0 +1,181 @@
+# split | topic | title | host | path        Q lines: split | topic | question | index of the right page (1-based)
+dev|thesis-solar|Perovskite solar cell stability review|journals.openlab|perovskite-stability
+dev|thesis-solar|Why perovskite cells degrade in humid air|wiki.openbook|Perovskite_degradation
+dev|thesis-solar|Tandem solar cell efficiency records|energy.data|tandem-records
+dev|thesis-solar|Thesis outline: encapsulating solar modules|docs.workpad|d/thesis-solar-outline
+dev|thesis-solar|IV curve measurement for photovoltaic cells|video.learnly|watch/iv-curve
+dev|thesis-solar|Script to fit solar cell IV curves, Codehost|codehost|labtools/iv-fit
+dev|thesis-solar|Lead leakage from broken solar panels|journals.openlab|lead-leakage
+dev|thesis-solar|Accelerated ageing tests for photovoltaic modules|standards.lab|pv-ageing-test
+devQ|thesis-solar|what makes those thin film panels break down in moisture|2
+devQ|thesis-solar|toxic metal escaping from cracked panels|7
+dev|sql-tuning|Reading a Postgres query plan step by step|dbguide|postgres/explain
+dev|sql-tuning|Why Postgres ignores my index, Dev Forum|forum.devs|t/postgres-ignores-index
+dev|sql-tuning|Partial and covering indexes in Postgres|dbguide|postgres/covering-indexes
+dev|sql-tuning|Slow join on a large orders table, Issue 88, Codehost|codehost|shop/api/issues/88
+dev|sql-tuning|Vacuum and table bloat explained|dbguide|postgres/vacuum
+dev|sql-tuning|Connection pooling for Postgres, Learnly|video.learnly|watch/postgres-pooling
+dev|sql-tuning|Query performance checklist, Workpad|docs.workpad|d/query-checklist
+dev|sql-tuning|Batch inserts are slow in Postgres, Dev Forum|forum.devs|t/slow-batch-insert
+devQ|sql-tuning|database not using the lookup structure I created|2
+devQ|sql-tuning|cleaning up dead rows that waste disk space|5
+dev|japan-trip|Kyoto temples in two days|travelnotes|kyoto-two-days
+dev|japan-trip|Rail pass prices for Japan|railinfo|japan-pass
+dev|japan-trip|Tokyo hotels near Ueno station|staylist|tokyo/ueno
+dev|japan-trip|Japan trip budget, Workpad|docs.workpad|d/japan-budget
+dev|japan-trip|Osaka street food map|travelnotes|osaka-food
+dev|japan-trip|Visa requirements for visiting Japan|embassy.info|japan-visa
+dev|japan-trip|Cherry blossom forecast for Kyoto and Tokyo|weather.now|japan/blossom
+dev|japan-trip|Walking the Kyoto to Nara trail, Learnly|video.learnly|watch/kyoto-nara-walk
+devQ|japan-trip|where to eat cheap snacks in Osaka|5
+devQ|japan-trip|train ticket for tourists cost|2
+dev|k8s|Kubernetes pod stuck in CrashLoopBackOff, Dev Forum|forum.devs|t/crashloopbackoff
+dev|k8s|Liveness and readiness probes in Kubernetes|clusterdocs|probes
+dev|k8s|Helm chart fails on upgrade, Issue 19, Codehost|codehost|infra/charts/issues/19
+dev|k8s|Kubernetes resource limits and throttling|clusterdocs|resource-limits
+dev|k8s|Ingress controller returns 502, Dev Forum|forum.devs|t/ingress-502
+dev|k8s|Cluster autoscaler behaviour|clusterdocs|autoscaler
+dev|k8s|Deploying a service to Kubernetes, Learnly|video.learnly|watch/k8s-first-service
+dev|k8s|Cluster upgrade runbook, Workpad|docs.workpad|d/cluster-runbook
+devQ|k8s|container keeps restarting over and over|1
+devQ|k8s|bad gateway error from the entry proxy|5
+dev|sourdough|Sourdough starter feeding schedule|breadlog|starter-schedule
+dev|sourdough|Why sourdough turns out dense|breadlog|dense-crumb
+dev|sourdough|Baking bread in a Dutch oven|recipes.homely|dutch-oven-bread
+dev|sourdough|Bakers percentage calculator|breadlog|bakers-percentage
+dev|sourdough|Shaping a batard, Learnly|video.learnly|watch/shape-batard
+dev|sourdough|Rye flour in sourdough bread|recipes.homely|rye-sourdough
+devQ|sourdough|my loaf is heavy and has no holes|2
+dev|roman-history|Causes of the fall of the Western Roman Empire|wiki.openbook|Fall_of_Western_Rome
+dev|roman-history|Roman coin debasement in the third century|journals.openlab|roman-coinage
+dev|roman-history|Life in a Roman legion camp|historyroom|legion-camp
+dev|roman-history|Essay draft: inflation and the Roman army, Workpad|docs.workpad|d/roman-essay
+dev|roman-history|Diocletian and the price edict|wiki.openbook|Price_edict
+dev|roman-history|How Roman roads were built, Learnly|video.learnly|watch/roman-roads
+dev|roman-history|Map of the Roman Empire under Trajan|historyroom|trajan-map
+devQ|roman-history|emperor who tried to fix the cost of goods|5
+devQ|roman-history|silver content of money dropping|2
+dev|guitar|Barre chord finger pain|stringtalk|barre-pain
+dev|guitar|Changing acoustic guitar strings|stringtalk|change-strings
+dev|guitar|Fingerpicking patterns for beginners, Learnly|video.learnly|watch/fingerpicking
+dev|guitar|Guitar practice routine, Workpad|docs.workpad|d/guitar-routine
+dev|guitar|Drop D tuning songs|chordbook|drop-d
+dev|guitar|Setting guitar action and neck relief|stringtalk|neck-relief
+devQ|guitar|strings sit too high above the frets|6
+dev|git|Undo a pushed commit safely, Dev Forum|forum.devs|t/undo-pushed-commit
+dev|git|Git rebase versus merge|gitbook.docs|rebase-merge
+dev|git|Recover a deleted Git branch with reflog|gitbook.docs|reflog
+dev|git|Large files in Git history, Dev Forum|forum.devs|t/large-files-history
+dev|git|Git bisect to find a bad commit, Learnly|video.learnly|watch/git-bisect
+dev|git|Signing commits with a key|gitbook.docs|signing
+devQ|git|get back work after removing a branch by accident|3
+devQ|git|find which change broke the build|5
+dev|bike|Commuter bike under 500 dollars|gearcheck|commuter-bikes
+dev|bike|Disc brakes or rim brakes for rain|gearcheck|disc-rim
+dev|bike|Bike frame size chart|cyclefit|frame-size
+dev|bike|Used bike inspection checklist|cyclefit|used-checklist
+dev|bike|Second-hand commuter bike listing|market.local|item/bike-52
+dev|bike|Fixing a slipping bike chain, Learnly|video.learnly|watch/chain-slip
+devQ|bike|which stopping system works when wet|2
+test|algorithms-exam|Dynamic programming on trees|cp.handbook|dp-trees
+test|algorithms-exam|Master theorem worked examples|wiki.openbook|Master_theorem
+test|algorithms-exam|Amortised analysis of dynamic arrays, Learnly|video.learnly|watch/amortised
+test|algorithms-exam|Algorithms midterm past paper|lms.campus|cs-250/past-paper
+test|algorithms-exam|Knapsack variants explained|cp.handbook|knapsack
+test|algorithms-exam|Red-black tree deletion cases, Dev Forum|forum.devs|t/red-black-delete
+test|algorithms-exam|Algorithms revision sheet, Workpad|docs.workpad|d/algo-revision
+test|algorithms-exam|Greedy versus dynamic programming|cp.handbook|greedy-dp
+testQ|algorithms-exam|average cost of growing a list|3
+testQ|algorithms-exam|removing a node from a self balancing tree|6
+test|routing|Why link-state networks converge faster|netnotes|link-state-convergence
+test|routing|OSPF areas and summarisation|netnotes|ospf-areas
+test|routing|Route flapping and damping|wiki.openbook|Route_flapping
+test|routing|EIGRP feasible successor explained, Learnly|video.learnly|watch/eigrp-successor
+test|routing|Simulating routers in the networks lab|lms.campus|cs-330/lab-6
+test|routing|BGP hold timer tuning, Dev Forum|forum.devs|t/bgp-hold-timer
+test|routing|Static routes and default gateways|netnotes|static-routes
+test|routing|Routing lab report, Workpad|docs.workpad|d/routing-lab
+testQ|routing|paths that keep appearing and disappearing|3
+testQ|routing|how quickly do routers agree after a failure|1
+test|ml-intern|Machine learning intern, Harbor Analytics|careers.harbor|ml-intern
+test|ml-intern|AI research internship for undergraduates|jobs.campus|ai-research-intern
+test|ml-intern|Take-home assignment tips for ML roles, Dev Forum|forum.devs|t/ml-take-home
+test|ml-intern|CV for machine learning internships, Workpad|docs.workpad|d/cv-ml
+test|ml-intern|Behavioural interview questions for interns|careertips|behavioural
+test|ml-intern|Internship offer comparison, Workpad|docs.workpad|d/offer-comparison
+test|ml-intern|Mock ML system design interview, Learnly|video.learnly|watch/ml-system-design
+test|ml-intern|Referral message template for internships|careertips|referral-template
+testQ|ml-intern|how to ask someone to recommend me for a job|8
+testQ|ml-intern|tell me about a time you faced conflict|5
+test|react-bug|useEffect runs twice in development, Dev Forum|forum.devs|t/useeffect-twice
+test|react-bug|React list keys and lost input focus|reactkit.docs|keys-focus
+test|react-bug|Memoised component still re-renders, Issue 54, Codehost|codehost|studio/kanban/issues/54
+test|react-bug|Hydration error with dates in React|blog.frontside|hydration-dates
+test|react-bug|Testing React hooks with a fake timer|reactkit.docs|test-hooks
+test|react-bug|Race condition in a React search box, Learnly|video.learnly|watch/react-race
+test|react-bug|Fix stale props in drag handler, Pull request 61, Codehost|codehost|studio/kanban/pull/61
+test|react-bug|React profiler flame chart guide|reactkit.docs|profiler
+testQ|react-bug|text field loses the cursor while typing|2
+testQ|react-bug|older response overwrites the newer results|6
+test|rust-learning|Rust ownership and borrowing|rustbook.docs|ownership
+test|rust-learning|Borrow checker error with a mutable loop, Dev Forum|forum.devs|t/borrow-mutable-loop
+test|rust-learning|Rust lifetimes without tears|blog.systems|rust-lifetimes
+test|rust-learning|Error handling with Result in Rust|rustbook.docs|result
+test|rust-learning|Writing a tiny shell in Rust, Codehost|codehost|learn/tiny-shell
+test|rust-learning|Async Rust runtime comparison|blog.systems|async-runtimes
+test|rust-learning|Rust traits versus interfaces, Learnly|video.learnly|watch/rust-traits
+testQ|rust-learning|compiler complains I changed a vector while iterating|2
+testQ|rust-learning|build my own command line interpreter|5
+test|flat-hunt|Two-room flat near campus|market.local|flat/202
+test|flat-hunt|Studio apartment with parking|market.local|flat/317
+test|flat-hunt|Rental agreement clauses to check|tenanthelp|agreement
+test|flat-hunt|Security deposit rules for tenants|tenanthelp|deposit
+test|flat-hunt|Flat viewing checklist, Workpad|docs.workpad|d/flat-viewing
+test|flat-hunt|Average rent by district|citydata|rent-by-district
+test|flat-hunt|Splitting utilities between flatmates|tenanthelp|utilities
+testQ|flat-hunt|landlord will not give my money back|4
+testQ|flat-hunt|which neighbourhood is cheapest to live in|6
+test|photography|Exposure triangle explained|lensnotes|exposure
+test|photography|Sharp handheld photos in low light|lensnotes|low-light
+test|photography|Used 35 mm lens listing|market.local|item/lens-35
+test|photography|Portrait lighting with one lamp, Learnly|video.learnly|watch/one-lamp-portrait
+test|photography|Raw editing workflow|lensnotes|raw-workflow
+test|photography|Composition beyond the rule of thirds|blog.frames|composition
+testQ|photography|pictures come out blurry at night|2
+test|operating-systems|Page replacement algorithms compared|wiki.openbook|Page_replacement
+test|operating-systems|Deadlock conditions and prevention|oscourse|deadlock
+test|operating-systems|Writing a scheduler for the kernel lab|lms.campus|cs-310/lab-4
+test|operating-systems|Kernel panic in the memory lab, Issue 3, Codehost|codehost|campus/kernel-lab/issues/3
+test|operating-systems|Threads and processes, Learnly|video.learnly|watch/threads-processes
+test|operating-systems|Virtual memory and the TLB|oscourse|virtual-memory
+test|operating-systems|Semaphores versus mutexes, Dev Forum|forum.devs|t/semaphore-mutex
+testQ|operating-systems|two programs waiting on each other forever|2
+testQ|operating-systems|cache for address translation|6
+test|fitness|Beginner running plan for 5 km|runclub|5k-plan
+test|fitness|Shin pain after running|bodyhelp|shin-pain
+test|fitness|Stretching before or after a run|bodyhelp|stretching
+test|fitness|Running shoes for flat feet|gearcheck|flat-feet-shoes
+test|fitness|Heart rate zones explained, Learnly|video.learnly|watch/heart-zones
+test|fitness|Weekly training log, Workpad|docs.workpad|d/training-log
+testQ|fitness|lower leg hurts when I jog|2
+test|vector-search|Approximate nearest neighbour index trade-offs|vecdocs|ann-tradeoffs
+test|vector-search|Embedding drift after a model upgrade, Dev Forum|forum.devs|t/embedding-drift
+test|vector-search|Hybrid keyword and vector retrieval|vecdocs|hybrid-retrieval
+test|vector-search|Cosine similarity on normalised embeddings|wiki.openbook|Cosine_similarity
+test|vector-search|Recall drops with quantised vectors, Issue 140, Codehost|codehost|search/vecdb/issues/140
+test|vector-search|Reranking retrieved passages, Learnly|video.learnly|watch/rerankers
+test|vector-search|Retrieval evaluation notes, Workpad|docs.workpad|d/retrieval-eval
+testQ|vector-search|compressing numbers makes results worse|5
+testQ|vector-search|combine exact word matching with semantic lookup|3
+dev|-|Inbox, Campus Mail|mail.campus|inbox
+dev|-|Weather this week|weather.now|islamabad
+dev|-|Rain sounds for sleep|music.wavelet|rain
+dev|-|Bank holiday dates|calendar.info|holidays
+dev|-|Printer driver download|support.print|driver
+dev|-|Chess puzzle of the day|chessroom|daily
+test|-|Library opening hours|library.campus|hours
+test|-|Deep focus mix|music.wavelet|deep-focus
+test|-|Currency converter|moneytools|convert
+test|-|Bus timetable, route 12|citybus|route-12
+test|-|Birthday gift ideas|gifts.list|birthday
+test|-|Film times on Friday|cinema.local|friday
