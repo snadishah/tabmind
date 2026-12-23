@@ -1,0 +1,20 @@
+name: Something went wrong
+description: A tab, a workspace or the page did something unexpected
+labels: [bug]
+body:
+  - type: markdown
+    attributes: { value: "Please don't paste private titles or addresses. Replace them with made-up ones." }
+  - type: textarea
+    attributes: { label: What did you do, and what happened? }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: What did you expect? }
+    validations: { required: true }
+  - type: dropdown
+    attributes: { label: Did a tab close or open that you didn't choose?, options: ["No", "A tab closed", "An extra tab opened"] }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Browser and version }
+    validations: { required: true }
+  - type: checkboxes
+    attributes: { label: Does it happen in the demo?, options: [{ label: "Yes, with the made-up tabs too" }] }

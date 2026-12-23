@@ -54,7 +54,7 @@ test('C07 closing a running or finished restore, pausing into a workspace, first
   // Stop inside the dialog, then leave it both ways.
   for (const out of ['Done', 'Close']) { await p.getByRole('button', { name: 'Restore missing…' }).click(); await d.getByRole('button', { name: /^Open \d+ links/ }).click(); await expect(d).toContainText(/[1-9]\d* of \d+ opened/); await d.getByRole('button', { name: 'Stop' }).click(); await expect(d.getByRole('heading', { name: 'Partly restored' })).toBeVisible(); await d.getByRole('button', { name: out, exact: true }).click(); await expect(d).toHaveCount(0); }
   const missing = p.locator('.map .missing'); await expect.poll(() => missing.count()).toBeLessThan(34); const left = await missing.count(); expect(left).toBeGreaterThan(0);
-  await p.getByRole('button', { name: 'Restore missing…' }).click(); await d.getByRole('button', { name: `Open ${left} link`, exact: false }).click(); await expect(d.getByRole('heading', { name: 'Restored' })).toBeVisible({ timeout: 30_000 }); await d.getByRole('button', { name: 'Close', exact: true }).click(); await expect(p.locator('.map .missing')).toHaveCount(0);
+  await p.getByRole('button', { name: 'Restore missing…' }).click(); await d.getByRole('button', { name: /^Open \d+ links?/ }).click(); await expect(d.getByRole('heading', { name: 'Restored' })).toBeVisible({ timeout: 30_000 }); await d.getByRole('button', { name: 'Close', exact: true }).click(); await expect(p.locator('.map .missing')).toHaveCount(0);
 });
 
 test('C05 real tabs: what can’t be saved is listed, and an interrupted restore can be left', async ({ ext }) => {

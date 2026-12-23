@@ -4,7 +4,12 @@ import { encoderText } from '../src/domain/text';
 export interface Page { id: string; split: string; topic: string | null; title: string; url: string }
 export interface Data { pages: Page[]; queries: { split: string; text: string; target: string }[]; sessions: { id: string; split: string; tabs: string[] }[] }
 const root = new URL('..', import.meta.url);
-export const data: Data = JSON.parse(readFileSync(new URL('bench/sessions.json', root), 'utf8'));
+const read = (name: string) => JSON.parse(readFileSync(new URL(`bench/${name}.json`, root), 'utf8')) as Data;
+/** The pages use invented general-purpose sites. Real names stand in for them here, so the shipped list of such sites is what gets tested. */
+const STAND_INS: [host: string, name: string, realHost: string, realName: string][] = [['docs.workpad.example', 'Workpad', 'docs.google.com', 'Google Docs'], ['codehost.example', 'Codehost', 'github.com', 'GitHub'], ['video.learnly.example', 'Learnly', 'youtube.com', 'YouTube'], ['wiki.openbook.example', 'Openbook', 'en.wikipedia.org', 'Wikipedia'], ['forum.devs.example', 'Dev Forum', 'stackoverflow.com', 'Stack Overflow']];
+const real = (p: Page): Page => { const s = STAND_INS.find(([host]) => new URL(p.url).host === host); return s ? { ...p, title: p.title.replace(s[1], s[3]), url: p.url.replace(s[0], s[2]) } : p; };
+const base = read('sessions'), second = read('second'), holdout = read('holdout');
+export const data: Data = { ...base, pages: [...base.pages, ...second.pages, ...holdout.pages].map(real), sessions: [...base.sessions, ...second.sessions, ...holdout.sessions] };
 
 export async function embed(texts: string[]): Promise<Float32Array[]> {
   const cacheDir = new URL('.artifacts/', root);

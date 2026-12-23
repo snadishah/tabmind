@@ -171,5 +171,5 @@ test('page text respects exclusions, expiry and navigation', async () => {
 });
 test('counts hold totals only', async () => {
   await recordResume(db, 3, +new Date(2026, 0, 1, 9)); await recordResume(db, 1, +new Date(2026, 0, 1, 20)); await recordResume(db, 1, +new Date(2026, 0, 2, 9)); expect(await readCounters(db)).toMatchObject({ restores: 3, linksOpened: 5, resumeDays: 2 });
-  const out = JSON.parse(await exportCounters(db)); expect(out).toMatchObject({ repeatUse: true, activated: false }); expect(JSON.stringify(out)).not.toMatch(/2026|example/); expect(vectorKey('x')).toContain('p1');
+  const out = JSON.parse(await exportCounters(db)); expect(out).toMatchObject({ repeatUse: true, activated: false }); expect(JSON.stringify(out)).not.toMatch(/2026|example/); expect(vectorKey('x')).toContain('p2');
 });

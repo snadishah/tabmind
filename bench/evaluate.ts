@@ -24,7 +24,7 @@ export async function evalGrouping(split: string, method: Method, o: GroupOption
     const pred = pages.map((p) => label.get(p.id) ?? `solo-${p.id}`);
     rows.push({ ari: ari(truth, pred), unassigned: pages.filter((p) => !label.has(p.id)).length / pages.length, moves: manualMoves(truth.map((t) => (t.startsWith('solo') ? 'unsorted' : t)), pred.map((t) => (t.startsWith('solo') ? 'unsorted' : t))), tabs: pages.length });
   }
-  return { ari: mean(rows.map((r) => r.ari)), worst: Math.min(...rows.map((r) => r.ari)), unassigned: mean(rows.map((r) => r.unassigned)), moves: mean(rows.map((r) => r.moves)), tabs: mean(rows.map((r) => r.tabs)) };
+  return { each: rows.map((r) => r.ari), ari: mean(rows.map((r) => r.ari)), worst: Math.min(...rows.map((r) => r.ari)), unassigned: mean(rows.map((r) => r.unassigned)), moves: mean(rows.map((r) => r.moves)), tabs: mean(rows.map((r) => r.tabs)) };
 }
 
 const toDoc = (p: Page): SearchDoc => ({ id: p.id, kind: 'saved', title: p.title, url: p.url, workspace: '', note: '', excerpt: '', time: 0 });

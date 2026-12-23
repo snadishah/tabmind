@@ -1,23 +1,45 @@
 # Evaluation
 
-Numbers: [benchmark-results.md](benchmark-results.md). Data: `bench/pages.txt` and `bench/sessions.json`.
+Numbers: [benchmark-results.md](benchmark-results.md). Data: `pages.txt`, `second.txt` and `holdout.txt` in `bench`, with the sessions built from them.
 
 ## Method
 
-Synthetic browsing sessions mix several tasks, including sites that serve more than one task. Topic labels and the split into development and test halves were fixed before tuning. Three methods are compared: same website, shared words, and shared words with sentence meaning (shipped).
+Synthetic browsing sessions mix several tasks, including sites that serve more than one task. Three methods are compared: same website, shared words, and shared words with sentence meaning (shipped).
 
 - **Adjusted Rand index**: agreement with the intended groups, corrected for chance.
 - **Unassigned**: tabs left in Unsorted.
 - **Moves**: how many links a person would have to move.
 - **Recall@5**: how often the wanted page is among the first five results.
 
+The pages use invented sites. Five general ones, such as Workpad and Codehost, are replaced by the real sites they stand for when the benchmark loads, so the shipped list of general sites is what gets tested.
+
+## How the grouping was improved, including what failed
+
+All of this happened on 24 December 2026.
+
+1. The first version scored 0.49 on the test half, which had already been seen. That half became tuning data.
+2. A new set of 24 sessions on 13 new topics was written and its hash recorded before any code changed.
+3. **First attempt, rejected.** It removed every site name from the text given to the model. It scored higher on all tuning data, but on the new set it scored 0.27, against 0.36 for the version already published.
+4. Why: a one-subject site's name, such as a gardening guide, is often the best clue. Only general sites do harm. That set was now spent and became tuning data ("second").
+5. Another set of 24 sessions on 13 further topics was written and frozen ("holdout", SHA-256 `16a89fc7…4833c7`).
+6. **Second attempt, shipped.** The rule was fixed beforehand: ship only if it beats the published version on that set.
+
+| On the holdout set | Published before | Shipped now |
+| --- | --- | --- |
+| Adjusted Rand index | 0.30 | 0.40 |
+| Worst session | 0.00 | 0.12 |
+| Left in Unsorted | 53% | 34% |
+| Links to move, of 25.6 | 11.1 | 8.8 |
+
+The mean gain is 0.10, with a 95% bootstrap interval of 0.05 to 0.16. It was better in 17 of 24 sessions and worse in 7. Settings were not changed after this run.
+
 ## What to be careful about
 
-- All pages are invented. Real titles are messier, and nobody has yet used this on real work.
-- The test half is not untouched. Two rules came after it had been seen once: small groups must be close-knit, and a poorly fitting link with no shared word stays unsorted. Calendar words were also dropped after the demo produced a group called "Week". The thresholds were chosen on the development half, but the reasons for adding the rules were not blind.
-- Those rules raised the test score a little (0.46 to 0.49) and left many more tabs unsorted (7% to 22%).
-- The test score is about half the development score. The settings fit the development sessions better than new ones.
-- 18 test questions is a small sample. One question is worth 0.06.
+- All pages are invented, by the same author who built the grouping. Real titles are messier, and nobody has yet used this on real work.
+- The 24 holdout sessions reuse 88 pages, so they are not fully independent. The true uncertainty is wider than the interval above.
+- The holdout set has now been seen. The next change needs a new one.
+- "Nothing matched" is common: words alone score close to chance on unseen topics, so without the language model grouping is weak.
+- 18 test questions for search is a small sample. One question is worth 0.06. Changing the text given to the model left recall@5 on them at 0.78.
 
 ## In the browser
 

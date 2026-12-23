@@ -1,0 +1,9 @@
+name: Idea
+description: Something TabMind should do or do better
+labels: [idea]
+body:
+  - type: textarea
+    attributes: { label: What were you trying to get done? }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: What did you do instead? }

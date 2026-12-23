@@ -55,10 +55,39 @@ export function pathWords(raw: string): string {
 
 export const domainWords = (raw: string): string => hostOf(raw).split('.').slice(0, -1).join(' ');
 
+/**
+ * Drops a trailing site name, such as "Title - Stack Overflow" on stackoverflow.com.
+ * Site names say where a page lives, not what it is about, and they pull unrelated pages together.
+ */
+export function pageTitle(title: string, url: string): string {
+  const t = title.trim();
+  const m = /^(.*\S)(?:\s+[-–—|·•:]\s+|,\s+)([^,|·•–—]{2,40})$/u.exec(t);
+  if (!m) return t;
+  const host = hostOf(url);
+  const parts = new Set(host.split('.').map(stem));
+  const tail = words(m[2]!);
+  const joined = tail.map((w) => fold(w.surface)).join('');
+  const isSite = tail.length > 0 && tail.length <= 4 && (tail.every((w) => parts.has(w.stem)) || (joined.length > 2 && host.replace(/[^a-z0-9]/g, '').includes(joined)));
+  return isSite ? m[1]! : t;
+}
+
+/**
+ * Sites that hold pages about everything, and address parts that only say what kind of page it is.
+ * Their names are left out of grouping, because two documents on one of them are not one task.
+ * A site about one subject keeps its name, which is often the best clue there is.
+ */
+const GENERAL_SITES = new Set(('google github gitlab bitbucket stackoverflow stackexchange superuser serverfault askubuntu youtube youtu vimeo twitch wikipedia wikimedia reddit quora medium substack dev '
+  + 'notion dropbox box onedrive sharepoint office office365 microsoft live outlook icloud atlassian jira confluence trello asana slack discord zoom figma miro airtable overleaf '
+  + 'twitter x facebook instagram linkedin pinterest tiktok whatsapp telegram bing duckduckgo yahoo amazon ebay etsy aliexpress '
+  + 'chatgpt openai claude gemini perplexity coursera udemy edx khanacademy instructure blackboard moodle gradescope quizlet scribd slideshare researchgate academia jstor archive wordpress blogspot tumblr wixsite '
+  + 'www docs doc drive mail calendar meet maps sites forum forums community wiki video videos watch blog blogs news app apps web portal login accounts account my lms canvas learn help support answers discuss boards slides sheets en m old mobile').split(' '));
+
+const siteWords = (url: string): string => domainWords(url).split(' ').filter((w) => !GENERAL_SITES.has(w)).join(' ');
+
 /** Text given to the sentence encoder. Change PREPROCESS_VERSION whenever this changes. */
-export const PREPROCESS_VERSION = 'p1';
+export const PREPROCESS_VERSION = 'p2';
 export function encoderText(title: string, url: string): string {
-  const head = title.trim() || pathWords(url) || hostOf(url);
-  const words = `${domainWords(url)} ${title.trim() ? pathWords(url) : ''}`.trim();
-  return words ? `${head}. ${words}` : head;
+  const head = pageTitle(title, url);
+  const rest = `${siteWords(url)} ${pathWords(url)}`.trim();
+  return head && rest ? `${head}. ${rest}` : head || rest || hostOf(url);
 }

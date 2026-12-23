@@ -33,7 +33,9 @@ test('O02 links: move by menu, new group, bulk move, drag', async ({ ext }) => {
   await p.getByRole('button', { name: label, exact: true }).click(); await p.getByRole('menuitem', { name: 'Unsorted' }).click(); await expect(p.getByRole('region', { name: 'Unsorted' }).getByRole('button', { name: label, exact: true })).toBeVisible(); await expect(p.getByText('No links yet.')).toBeVisible();
   await p.getByRole('checkbox', { name: `Select ${title}`, exact: true }).check(); const other = p.getByRole('checkbox', { name: /^Select / }).first(); await other.check(); await expect(p.locator('.selection')).toContainText('2 links selected'); await p.getByRole('button', { name: 'Clear', exact: true }).click(); await expect(p.locator('.selection')).toHaveCount(0);
   await p.getByRole('checkbox', { name: `Select ${title}`, exact: true }).check(); await p.getByRole('button', { name: /Move to…/ }).click(); await p.getByRole('menuitem', { name: 'Fresh' }).click(); await expect(fresh.getByRole('button', { name: label, exact: true })).toBeVisible();
-  const src = p.getByRole('region', { name: 'Unsorted' }).locator('li').first(); const moved = await src.getByRole('checkbox').getAttribute('aria-label'); await src.dragTo(fresh); await expect(fresh.getByRole('checkbox', { name: moved!, exact: true })).toBeVisible();
+  const src = p.getByRole('region', { name: 'Unsorted' }).locator('li').first(); const moved = await src.getByRole('checkbox').getAttribute('aria-label'); 
+  // Scroll first: a scroll between pressing and moving would pick up whichever row slid under the pointer.
+  await fresh.scrollIntoViewIfNeeded(); await p.evaluate(() => Promise.all(document.getAnimations().map((x) => x.finished.catch(() => null)))); await src.dragTo(fresh, { steps: 12 }); await expect(fresh.getByRole('checkbox', { name: moved!, exact: true })).toBeVisible();
 
 });
 

@@ -1,0 +1,89 @@
+# Written on 24 December 2026, before the second change to the grouping. Scored once. topic | title | host | path
+marathon|16-week marathon plan for beginners|runcoach|plans/16-week
+marathon|Berlin ballot opens 1 October|berlinrun|ballot
+marathon|How to fuel on long runs|runcoach|fuelling
+marathon|Carbon plate shoes compared|shoelab|carbon-plates
+marathon|Pace calculator: 3:45 finish|pacetools|calculator
+marathon|Long run Sunday, 28 km, Stridelog|stridelog|activities/99120
+marathon|Tapering without losing your mind|runcoach|taper
+visa|Student visa checklist, Embassy of Canada|embassy.canada|student/checklist
+visa|Study permit processing times|immigration.canada|processing-times
+visa|IELTS test dates in Lahore|testcentre|ielts/lahore
+visa|Proof of funds: how much do you need?|studyabroad|proof-of-funds
+visa|Biometrics appointment confirmation|visacentre|appointments/confirm
+visa|Letter of acceptance, University of Alberta|admissions.ualberta|letters/acceptance
+visa|Statement of purpose draft 3, Workpad|docs.workpad|d/sop-3
+docker|Dockerfile best practices|dockdocs|build/best-practices
+docker|Multi-stage builds explained|dockdocs|build/multi-stage
+docker|Container exits immediately with code 137, Dev Forum|forum.devs|t/exit-137
+docker|compose.yaml reference|dockdocs|compose/reference
+docker|Alpine vs slim base images|blog.ops|alpine-or-slim
+docker|Add healthcheck to api service, Pull request 212, Codehost|codehost|acme/api/pull/212
+docker|Bind mounts and named volumes, Learnly|video.learnly|watch/volumes
+macro|Principles of Economics chapter 24: inflation|textbooks.open|econ/24
+macro|How central banks set interest rates|policybrief|central-bank-rates
+macro|Phillips curve, Openbook|wiki.openbook|Phillips_curve
+macro|ECON 102 midterm review sheet|lms.campus|courses/econ102/midterm
+macro|Aggregate demand and supply in 12 minutes, Learnly|video.learnly|watch/ad-as
+macro|Consumer price index, monthly table|stats.gov|cpi/monthly
+macro|What is quantitative easing?|worldnews|explainers/qe
+baby|Newborn sleep: what is normal?|parenting.info|newborn-sleep
+baby|Car seat safety ratings|safetytests|car-seats
+baby|Prams under 400, tested|gadgetreview|prams
+baby|Hospital bag list|parenting.info|hospital-bag
+baby|Paternity leave rules|labour.gov|paternity-leave
+baby|Baby names popular this year|namestats|top
+baby|Antenatal class times, Riverside Clinic|riversideclinic|antenatal
+photo-edit|Masking hair with channels|pixelschool|mask-hair
+photo-edit|Batch resize images from the command line|forum.devs|t/batch-resize
+photo-edit|sRGB or Adobe RGB for print?|printhouse|colour-profiles
+photo-edit|Dodge and burn portraits, Learnly|video.learnly|watch/dodge-burn
+photo-edit|Free alternatives to Lightroom|softwarepicks|lightroom-alternatives
+photo-edit|RAW white balance basics|pixelschool|white-balance
+robotics|PID tuning for a line follower|robotclub|pid-line-follower
+robotics|TB6612 motor driver datasheet|chipdata|tb6612.pdf
+robotics|ROS 2 publisher and subscriber in Python|rosdocs|tutorials/pubsub
+robotics|Arduino Nano pinout|boards.maker|nano-pinout
+robotics|IR sensor array keeps reading white, Maker Forum|forum.maker|t/ir-array-white
+robotics|EE 382 robot competition rules|lms.campus|courses/ee382/rules
+robotics|LiPo battery charging safety|robotclub|lipo-safety
+mortgage|Fixed or tracker: which is better now?|moneyhelp|fixed-or-tracker
+mortgage|How much can I borrow? calculator|homebank|borrow-calculator
+mortgage|Conveyancing costs broken down|moneyhelp|conveyancing
+mortgage|3 bed semi, Oakfield Road|homelistings|property/77120
+mortgage|Survey types: level 2 vs level 3|surveyors.org|levels
+mortgage|First-time buyer schemes|housing.gov|first-time-buyers
+mortgage|Agreement in principle, Homebank|homebank|aip
+literature|Things Fall Apart: chapter summaries|studynotes|things-fall-apart
+literature|Achebe interview on language and empire|parisjournal|achebe-interview
+literature|ENG 220 seminar questions, week 6|lms.campus|courses/eng220/week-6
+literature|Postcolonial theory, Openbook|wiki.openbook|Postcolonialism
+literature|Igbo proverbs and their meanings|cultureatlas|igbo-proverbs
+literature|MLA citation generator|citetool|mla
+literature|Essay: Okonkwo as a tragic hero, Workpad|docs.workpad|d/okonkwo-essay
+stocks-app|Chart.js candlestick plugin|npmhub|chartjs-candlestick
+stocks-app|WebSocket reconnect with backoff|blog.mobile|ws-reconnect
+stocks-app|Market data API: rate limits|quotefeed|docs/limits
+stocks-app|Watchlist screen design, Drawboard|drawboard|file/watchlist
+stocks-app|Decimal rounding errors with money, Dev Forum|forum.devs|t/money-rounding
+stocks-app|Issue 19: prices flicker on refresh, Codehost|codehost|ticker/web/issues/19
+home-network|Mesh wifi or a second access point?|forum.home|t/mesh-or-ap
+home-network|Router port forwarding guide|netgearhelp|port-forwarding
+home-network|Why is my upload speed so slow|speedcheck|slow-upload
+home-network|Running ethernet through walls, Learnly|video.learnly|watch/ethernet-walls
+home-network|Pi-hole setup in ten steps|homelab|pi-hole
+home-network|Choosing a wifi channel|homelab|wifi-channel
+band|Rehearsal room booking, Tuesday|studiohire|book/tuesday
+band|Bass tab for Dreams|tabsite|dreams-bass
+band|Setlist v4, Workpad|docs.workpad|d/setlist-4
+band|How to mic a drum kit with three mics|soundschool|drum-mics
+band|Open mic nights near campus|gigguide|open-mic
+band|Used PA speakers, Bazaar|bazaar|listings/pa-speakers
+-|Inbox (12), Campus Mail|mail.campus|inbox
+-|Tomorrow: light rain, 9 degrees|weather.now|tomorrow
+-|Parcel out for delivery|parcels|track/88120
+-|Focus playlist, Wavelet|wavelet|playlist/focus
+-|Top stories|worldnews|top
+-|Table for four, Saturday|tablebook|reservations
+-|Chess puzzle of the day|chesshub|puzzle
+-|Sign in, Homebank|homebank|login

@@ -7,17 +7,43 @@ export interface GroupItem extends Doc { windowSlot: number }
 export type GroupMethod = 'words' | 'meaning';
 
 /**
- * Tuned on the development half of the benchmark only (see docs/evaluation.md).
+ * Tuned on random sessions built from bench/sessions.json and bench/second.json, never on bench/holdout.json (see docs/evaluation.md).
  * `blend` is the share of sentence-vector similarity mixed with word similarity.
  */
-export const TUNED = { words: { maxDistance: 0.98, minCohesion: 0.12, minFit: 0.06 }, meaning: { maxDistance: 0.9, blend: 0.7, minCohesion: 0.2, minFit: 0.12 } };
-/** How alike one member is to the rest of its group. */
-function fit(sim: Float32Array, n: number, c: readonly number[], i: number): number {
-  let sum = 0;
-  for (const j of c) if (j !== i) sum += sim[i * n + j]!;
-  return sum / (c.length - 1);
+export const TUNED = { words: { maxDistance: 0.98, minCohesion: 0.06, minGuess: 0.12, minFit: 0 }, meaning: { maxDistance: 0.94, blend: 0.5, minCohesion: 0.08, minGuess: 0.2, minFit: 0.05 } };
+
+const MAX_BACKGROUND = 0.5;
+/**
+ * How alike this set's links are when they have nothing to do with each other: the lower-quartile pair.
+ * Taking it away stops a word that is in every title from tying all of them together.
+ */
+function withoutBackground(sim: Float32Array, n: number): Float32Array {
+  if (n < 4) return sim;
+  const pairs = new Float32Array((n * (n - 1)) / 2);
+  let at = 0;
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) pairs[at++] = sim[i * n + j]!;
+  const level = Math.min(MAX_BACKGROUND, pairs.sort()[Math.floor(pairs.length / 4)]!);
+  return level > 0 ? sim.map((x) => (x - level) / (1 - level)) : sim;
 }
-/** Groups this small are easy to form by accident, so they must also be close-knit or they stay in Unsorted. */
+
+/** Moves each link to the group it fits best on average. A link that fits none stays in Unsorted. */
+function settle(sim: Float32Array, n: number, groups: number[][], minFit: number): number[][] {
+  for (let round = 0; round < 3; round++) {
+    const next = groups.map((): number[] => []);
+    for (let i = 0; i < n; i++) {
+      let best = -1, bestFit = minFit;
+      groups.forEach((g, k) => {
+        let sum = 0, others = 0;
+        for (const j of g) if (j !== i) { sum += sim[i * n + j]!; others++; }
+        if (others && sum / others > bestFit) { bestFit = sum / others; best = k; }
+      });
+      if (best >= 0) next[best]!.push(i);
+    }
+    groups = next.filter((g) => g.length > 1);
+  }
+  return groups;
+}
+/** Groups this small are easy to form by accident, so they must also be close-knit, more so when no two titles share a word. Otherwise they stay in Unsorted. */
 const SMALL = 3;
 function cohesion(sim: Float32Array, n: number, c: readonly number[]): number {
   let sum = 0, pairs = 0;
@@ -31,6 +57,7 @@ export interface GroupOptions {
   maxDistance?: number;
   minCohesion?: number;
   minFit?: number;
+  minGuess?: number;
   blend?: number;
   weights?: typeof WEIGHTS;
 }
@@ -41,6 +68,7 @@ export function suggestGroups(items: readonly GroupItem[], options: GroupOptions
   const blend = options.blend ?? TUNED.meaning.blend;
   const cut = options.maxDistance ?? TUNED[method].maxDistance;
   const floor = options.minCohesion ?? TUNED[method].minCohesion;
+  const guess = options.minGuess ?? TUNED[method].minGuess;
   const alone = options.minFit ?? TUNED[method].minFit;
   const groups: string[][] = [];
   for (const batch of batches(items)) {
@@ -49,23 +77,31 @@ export function suggestGroups(items: readonly GroupItem[], options: GroupOptions
       const dense = denseSimilarity(batch.map((i) => options.vectors!.get(i.id)!));
       sim = sim.map((x, i) => (1 - blend) * x + blend * dense[i]!);
     }
+    sim = withoutBackground(sim, batch.length);
     const words = batch.map((i) => new Set(titleTokens(i).map((t) => t.stem)));
-    const shares = (c: readonly number[], i: number) => c.some((j) => j !== i && [...words[i]!].some((w) => words[j]!.has(w)));
-    for (const all of averageLink(sim, batch.length, cut)) {
-      // A link that barely fits and shares no word with the group is a guess. It stays in Unsorted.
-      const c = all.length > SMALL ? all.filter((i) => fit(sim, batch.length, all, i) >= alone || shares(all, i)) : all;
-      if (c.length > 1 && (c.length > SMALL || cohesion(sim, batch.length, c) >= floor)) groups.push(c.map((i) => batch[i]!.id));
+    const linked = (c: readonly number[]) => c.some((i) => c.some((j) => j !== i && [...words[i]!].some((w) => words[j]!.has(w))));
+    const found = averageLink(sim, batch.length, cut).filter((c) => c.length > 1);
+    for (const c of settle(sim, batch.length, found, alone)) {
+      if (c.length > SMALL || cohesion(sim, batch.length, c) >= (linked(c) ? floor : guess)) groups.push(c.map((i) => batch[i]!.id));
     }
   }
-  const kept = groups.filter((g) => !(options.dismissed ?? []).some((d) => overlap(g, d) >= 0.6));
   const byId = new Map(items.map((i) => [i.id, i]));
-  const inGroup = new Set(kept.flat());
   const all = tfidfContext(items);
-  return {
-    method,
-    groups: kept.sort((a, b) => b.length - a.length).map((ids) => ({ entryIds: ids, ...label(ids.map((i) => byId.get(i)!), all) })),
-    unsorted: items.filter((i) => !inGroup.has(i.id)).map((i) => i.id),
-  };
+  const named = groups.map((ids) => ({ entryIds: ids, ...label(ids.map((i) => byId.get(i)!), all) }));
+  const kept = (items.length > MAX_CLUSTER ? joinSameName(named) : named).filter((g) => !(options.dismissed ?? []).some((d) => overlap(g.entryIds, d) >= 0.6));
+  const inGroup = new Set(kept.flatMap((g) => g.entryIds));
+  return { method, groups: kept.sort((a, b) => b.entryIds.length - a.entryIds.length), unsorted: items.filter((i) => !inGroup.has(i.id)).map((i) => i.id) };
+}
+
+/** Very large sets are grouped window by window, so one task can come back several times under one name. */
+function joinSameName(groups: GroupSuggestion[]): GroupSuggestion[] {
+  const out = new Map<string, GroupSuggestion>();
+  for (const g of groups) {
+    const same = g.terms.length ? out.get(g.label) : undefined;
+    if (same) same.entryIds = [...same.entryIds, ...g.entryIds];
+    else out.set(g.terms.length ? g.label : `${g.label} ${out.size}`, { ...g });
+  }
+  return [...out.values()];
 }
 
 /** Jaccard overlap, so a dismissed suggestion stays gone even if one link differs. */

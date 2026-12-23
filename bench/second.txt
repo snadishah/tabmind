@@ -1,0 +1,90 @@
+# Written on 24 December 2026 as an unseen set. Scored once, then used as development data. topic | title | host | path
+wedding|Barn venues within an hour of Leeds|venuefinder|yorkshire/barns
+wedding|Guest list and table plan, Workpad|docs.workpad|d/guests-tables
+wedding|How much should you spend on flowers?|bridalmag|flowers-cost
+wedding|String quartet or DJ for the reception|forum.home|t/quartet-or-dj
+wedding|Save the date card templates|printhouse|save-the-date
+wedding|Registry office booking, City Council|council.city|registry-office
+wedding|Best man speech examples that are not awful|bridalmag|best-man-speech
+tax|Self assessment: deadlines and penalties|tax.gov|self-assessment/deadlines
+tax|Which home office costs can freelancers claim?|moneyhelp|home-office-costs
+tax|2026 invoices, Workpad|docs.workpad|s/invoices-2026
+tax|Payments on account explained|tax.gov|payments-on-account
+tax|Do I need to register for VAT yet?|forum.money|t/register-vat
+tax|Mileage allowance calculator|moneyhelp|mileage
+tax|Accountant quotes for sole traders|accountants.local|quotes
+android|Jetpack Compose state hoisting|developer.droid|compose/state-hoisting
+android|LazyColumn scroll position lost on rotation, Dev Forum|forum.devs|t/lazycolumn-rotation
+android|Room database migrations|developer.droid|room/migrations
+android|ViewModel vs rememberSaveable|blog.mobile|viewmodel-remembersaveable
+android|Pull request 41: offline habits screen, Codehost|codehost|habits/app/pull/41
+android|Kotlin coroutines on the main thread|developer.droid|kotlin/coroutines-main
+android|Play Console: closed testing track|console.playstore|testing/closed
+android|Reduce APK size with R8|developer.droid|build/r8
+compilers|Recursive descent parsing by hand|craftinterpreters|recursive-descent
+compilers|CS 451 Project 3: type checker|lms.campus|courses/cs451/project-3
+compilers|Static single assignment form, Openbook|wiki.openbook|Static_single_assignment
+compilers|Left recursion in grammars, Learnly|video.learnly|watch/left-recursion
+compilers|LLVM IR language tour|llvmdocs|langref-tour
+compilers|Register allocation by graph colouring|slides.campus|cs451/regalloc.pdf
+compilers|Why does my lexer hang on unterminated strings? Dev Forum|forum.devs|t/lexer-hang
+garden|When to sow tomatoes indoors|growguide|tomatoes/sow-indoors
+garden|Slugs ate my courgettes, what now|forum.home|t/slugs-courgettes
+garden|Raised bed soil mix ratios|growguide|raised-beds/soil
+garden|Companion planting chart|allotment.club|companion-chart
+garden|Composting in a small yard, Learnly|video.learnly|watch/small-compost
+garden|First and last frost dates by region|weather.now|frost-dates
+knee|Runner's knee: symptoms and treatment|healthline.info|runners-knee
+knee|Physiotherapy exercises for patellofemoral pain, Learnly|video.learnly|watch/patellofemoral
+knee|Book an appointment, Riverside Clinic|riversideclinic|book
+knee|How long should I stop running for?|forum.fit|t/stop-running-how-long
+knee|Knee brace vs kinesiology tape|sportskit|brace-or-tape
+knee|MRI waiting times near you|health.gov|waiting-times/mri
+incident|Checkout error rate, last 6 hours, Gridboard|gridboard.ops|d/checkout-errors
+incident|INC-2207 Payments failing for some EU cards|pager.ops|incidents/2207
+incident|Deploy 8f31c rolled back, Codehost|codehost|shop/checkout/deploys/8f31c
+incident|Card network status page|status.cardnet|current
+incident|Postmortem draft: EU card failures, Workpad|docs.workpad|d/postmortem-2207
+incident|Log search: gateway timeout|logs.ops|search/gateway-timeout
+incident|Retry storms and exponential backoff|sre.handbook|retry-storms
+climate-essay|How carbon border taxes work|policybrief|carbon-border
+climate-essay|Emissions trading in Europe: a short history|journals.openlab|emissions-trading-history
+climate-essay|HIST 210 essay: who pays for warming? Workpad|docs.workpad|d/hist210-essay
+climate-essay|Kyoto Protocol, Openbook|wiki.openbook|Kyoto_Protocol
+climate-essay|Loss and damage fund: what was agreed|worldnews|loss-and-damage
+climate-essay|Citing treaties in Chicago style|libguides.campus|chicago/treaties
+climate-essay|Per capita CO2 by country|energy.data|co2-per-capita
+laptop|ThinkBook 14 long-term review|gadgetreview|thinkbook-14
+laptop|Is 16 GB of memory still enough? |forum.devs|t/16gb-enough
+laptop|Student discounts on notebooks|dealwatch|student-notebooks
+laptop|OLED vs IPS screens for coding|gadgetreview|oled-ips
+laptop|Refurbished laptops, graded A|refurbstore|laptops/grade-a
+laptop|Battery life comparison table 2026|gadgetreview|battery-table
+game-jam|Tilemaps in Godot 4|godotdocs|tilemaps
+game-jam|Winter Jam 2026: theme and rules|jam.play|winter-2026
+game-jam|Free pixel art dungeon pack|assets.play|dungeon-pack
+game-jam|Coyote time and jump buffering, Learnly|video.learnly|watch/coyote-time
+game-jam|Our jam board: art, sound, levels|boards.team|b/jam
+game-jam|Export a Godot game for the web|godotdocs|export-web
+game-jam|Making 8-bit sound effects in the browser|sfxlab|make
+spanish|Ser vs estar with examples|holaguide|ser-estar
+spanish|Subjunctive triggers cheat sheet|holaguide|subjunctive
+spanish|Slow news in Spanish, episode 212|podcasts.now|slow-spanish/212
+spanish|DELE B1 sample exam|examcentre|dele-b1
+spanish|Conjugation drills: irregular preterite|verbdrill|es/preterite
+spanish|Language exchange meetups on Thursdays|meetups.city|intercambio
+statistics|What a p-value does not tell you|statsblog|p-value
+statistics|Mixed effects models in R|rdocs|lme4
+statistics|PSYC 330 dataset: sleep and recall|lms.campus|courses/psyc330/dataset
+statistics|Checking residuals for normality, Learnly|video.learnly|watch/residuals
+statistics|Effect size calculator|statsblog|effect-size
+statistics|ggplot: error bars by group|rdocs|ggplot/errorbar
+statistics|Bonferroni or Holm correction? Stats Forum|forum.stats|t/bonferroni-holm
+-|Inbox (3), Campus Mail|mail.campus|inbox
+-|Calendar, week of 5 January|calendar.now|week
+-|Lo-fi beats to relax to, Learnly|video.learnly|watch/lofi-relax
+-|Train times Leeds to York|railinfo|leeds-york
+-|Premier League results|sportsnow|results
+-|Order history, Bazaar|bazaar|orders
+-|Pasta alla norma recipe|cooknotes|norma
+-|Reset your password, Codehost|codehost|password-reset

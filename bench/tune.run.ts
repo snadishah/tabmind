@@ -1,16 +1,19 @@
 import { test } from 'vitest';
-import { evalGrouping, evalSearch } from './evaluate';
+import { evalSearch } from './evaluate';
+import { evalPool } from './pool';
 
-// Development split only. Run by hand; the chosen values live in src/domain/grouping.ts and search.ts.
-const fmt = (r: object) => Object.values(r).map((v) => (typeof v === 'number' ? v.toFixed(3) : JSON.stringify(v))).join('  ');
-test('tune on dev', async () => {
-  const w = [];
-  for (const site of [0, 0.2, 0.4, 0.6]) for (const path of [0.3, 0.5, 0.8]) for (let d = 0.86; d < 0.995; d += 0.02) w.push({ site, path, d, ...(await evalGrouping('dev', 'words', { maxDistance: d, weights: { title: 1, path, site } })) });
-  console.log('words: site path cut | ari worst unassigned moves tabs'); w.sort((a, b) => b.ari - a.ari).slice(0, 8).forEach((r) => console.log(fmt(r)));
-  const m = [];
-  for (const blend of [0.6, 0.7, 0.8, 0.9, 1]) for (const site of [0, 0.2, 0.6]) for (let d = 0.78; d <= 0.93; d += 0.02) m.push({ blend, site, d, ...(await evalGrouping('dev', 'meaning', { maxDistance: d, blend, weights: { title: 1, path: 0.5, site } })) });
-  console.log('meaning: blend site cut | ari worst unassigned moves tabs'); m.sort((a, b) => b.ari - a.ari).slice(0, 12).forEach((r) => console.log(fmt(r)));
-  for (const method of ['words', 'meaning'] as const) for (const c of [0, 0.03, 0.06, 0.09, 0.12, 0.15, 0.18, 0.21, 0.24, 0.27, 0.3]) console.log('cohesion', method, c, fmt(await evalGrouping('dev', method, { minCohesion: c })));
-  for (const f of [0.15, 0.2, 0.25, 0.3, 0.35, 0.4]) console.log('floor', f, fmt(await evalSearch('dev', 'meaning', f)));
-  console.log('words search', fmt(await evalSearch('dev', 'words')));
-});
+// Run by hand with `pnpm bench:tune`. Never reads holdout.json. The chosen values live in src/domain/grouping.ts and search.ts.
+// Columns: development half, first test half, second set, sessions with only one or two topics.
+type Row = { name: string; score: number; text: string };
+const top = (rows: Row[]) => rows.sort((a, b) => b.score - a.score).slice(0, 8).forEach((r) => console.log(r.text, r.name));
+async function sweep(method: 'words' | 'meaning', grid: { cuts: number[]; blends: number[]; fits: number[]; floors: number[]; guesses: number[] }) {
+  const rows: Row[] = [];
+  for (const maxDistance of grid.cuts) for (const blend of grid.blends) for (const minFit of grid.fits) for (const minCohesion of grid.floors) for (const guess of grid.guesses) {
+    const r = await evalPool(method, { maxDistance, blend, minFit, minCohesion, minGuess: guess });
+    rows.push({ name: `cut ${maxDistance} blend ${blend} fit ${minFit} cohesion ${minCohesion} guess ${guess}`, score: r.reduce((a, x) => a + x.ari, 0), text: r.map((x) => `${x.ari.toFixed(3)} (${(x.unassigned * 100).toFixed(0)}%)`).join('  ') });
+  }
+  console.log(method); top(rows);
+}
+test('meaning', () => sweep('meaning', { cuts: [0.92, 0.94], blends: [0.5, 0.6], fits: [0.05, 0.07, 0.09], floors: [0, 0.08, 0.12], guesses: [0, 0.2] }));
+test('words', () => sweep('words', { cuts: [0.94, 0.96, 0.98], blends: [0], fits: [0, 0.02], floors: [0, 0.06], guesses: [0, 0.12] }));
+test('search', async () => { for (const split of ['dev', 'test']) for (const floor of [0.2, 0.25]) { const r = await evalSearch(split, 'meaning', floor); console.log('search', split, floor, r.recall5.toFixed(2), r.recall1.toFixed(2)); } });
